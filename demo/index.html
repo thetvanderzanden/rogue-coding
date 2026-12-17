@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Site Generator Demo | Rogue Coding</title>
+  <meta name="description" content="See how Rogue Coding turns a logo and business plan into a ready-to-deploy website, in four styles." />
+  <link rel="canonical" href="https://roguecoding.com/demo/" />
+  <style>
+    /* Rogue Coding's look: roguecoding.com */
+    :root {
+      --black: #0e0e0e; --white: #ffffff; --off: #f5f4f1;
+      --muted: #888880; --accent: #e94560; --border: #e0ddd8; --text: #1a1a1a;
+      --ok: #2e7d32; --radius: 4px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    body {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 16px; line-height: 1.6; color: var(--text); background: var(--off);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh; display: flex; flex-direction: column;
+    }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    .skip-link {
+      position: absolute; top: -100%; left: 1rem; z-index: 9999;
+      background: var(--black); color: var(--white); padding: .6rem 1.2rem;
+      border-radius: var(--radius); font-size: .85rem; font-weight: 600; text-decoration: none;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    /* ── Nav ─────────────────────────────────────────── */
+    .site-nav {
+      position: sticky; top: 0; z-index: 100; height: 64px; padding: 0 5%;
+      display: flex; align-items: center; gap: 1.2rem;
+      background: rgba(255,255,255,0.96); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { display: flex; align-items: center; text-decoration: none; }
+    .nav-logo svg { width: 36px; height: 36px; border-radius: 50%; display: block; }
+    .nav-tag {
+      font-size: .82rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--text); margin-right: auto;
+    }
+    .nav-tag b { color: var(--muted); font-weight: 500; }
+    .nav-cta {
+      font-size: .82rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+      text-decoration: none; color: var(--white); background: var(--black);
+      padding: .55rem 1.2rem; border-radius: var(--radius); transition: background .2s;
+    }
+    .nav-cta:hover { background: var(--accent); }
+
+    /* ── Builder: intro on the left, the form on the right ───────────────── */
+    main.builder {
+      flex: 1; width: 100%; max-width: 1240px; margin: 0 auto; padding: 5rem 5% 6rem;
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 5rem; align-items: start;
+    }
+    .intro { position: sticky; top: calc(64px + 3rem); }
+    .eyebrow {
+      font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 2rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .eyebrow::after { content: ''; flex: 1; max-width: 60px; height: 1px; background: var(--border); }
+    .headline {
+      font-size: clamp(2.4rem, 5vw, 4.2rem); font-weight: 700; line-height: 1.1;
+      letter-spacing: -0.02em; margin-bottom: 1.5rem;
+    }
+    .headline em { font-style: normal; color: var(--accent); }
+    .intro-sub { font-size: 1rem; color: var(--muted); line-height: 1.7; max-width: 440px; }
+    .steps {
+      list-style: none; margin-top: 3rem; max-width: 480px;
+      border: 1px solid var(--border); border-radius: var(--radius); background: var(--white);
+    }
+    .steps li { display: flex; gap: 1.2rem; padding: 1.4rem 1.6rem; border-bottom: 1px solid var(--border); }
+    .steps li:last-child { border-bottom: none; }
+    .step-num { font-size: 1.4rem; font-weight: 800; color: var(--accent); line-height: 1.2; flex: none; width: 2rem; }
+    .step-title { font-size: 1rem; font-weight: 700; }
+    .step-desc { font-size: .88rem; color: var(--muted); line-height: 1.6; }
+
+    .card {
+      background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 2.5rem; width: 100%;
+    }
+    .card-title { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
+    .card-sub { font-size: .9rem; color: var(--muted); margin-top: .4rem; line-height: 1.6; }
+    .modal-divider { height: 1px; background: var(--border); margin: 1.6rem 0; }
+
+    /* ── Fields ──────────────────────────────────────── */
+    .field { margin-bottom: 1.2rem; }
+    label, .group-label {
+      display: block; font-size: .8rem; font-weight: 600; letter-spacing: .06em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: .4rem;
+    }
+    .group-label { margin-bottom: .75rem; }
+    label .hint, label #patStatus { font-weight: 400; text-transform: none; letter-spacing: normal; }
+    input[type="text"], input[type="url"], input[type="file"], input[type="password"] {
+      width: 100%; padding: .75rem 1rem; background: var(--white); color: var(--text);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      font-size: .95rem; font-family: inherit; outline: none; transition: border-color .2s;
+    }
+    input[type="text"]:focus, input[type="url"]:focus, input[type="password"]:focus,
+    input[type="file"]:focus-visible { border-color: var(--black); outline: none; }
+    input[type="file"] { padding: .5rem .6rem; font-size: .88rem; color: var(--muted); cursor: pointer; }
+    input[type="file"]::file-selector-button {
+      margin-right: .9rem; padding: .45rem .9rem; border: 0; border-radius: 2px; cursor: pointer;
+      background: var(--black); color: var(--white); font-family: inherit; font-size: .72rem; font-weight: 600; line-height: 1.4;
+      letter-spacing: .08em; text-transform: uppercase; transition: background .2s;
+    }
+    input[type="file"]:hover::file-selector-button { background: var(--accent); }
+
+    /* Build / Rebuild */
+    .tabs {
+      display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 1.6rem;
+      border: 1px solid var(--black); border-radius: var(--radius); overflow: hidden;
+    }
+    .tabs button {
+      margin: 0; padding: .7rem .5rem; border: 0; border-radius: 0;
+      background: var(--white); color: var(--black); font-size: .76rem;
+    }
+    .tabs button + button { border-left: 1px solid var(--black); }
+    .tabs button:hover { background: var(--off); color: var(--black); }
+    .tabs button[aria-selected="true"] { background: var(--black); color: var(--white); }
+
+    /* Layout and sections */
+    .section-toggles, .style-choices { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-bottom: 1.2rem; }
+    .toggle-item {
+      display: flex; align-items: center; gap: .65rem; margin: 0; padding: .75rem .9rem;
+      background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+      color: var(--text); text-transform: none; letter-spacing: normal;
+      cursor: pointer; user-select: none; transition: border-color .2s, background .2s;
+    }
+    .toggle-item:hover { border-color: var(--muted); }
+    .toggle-item:has(input:checked) { border-color: var(--black); background: var(--off); }
+    .toggle-item input { width: 16px; height: 16px; flex-shrink: 0; accent-color: var(--accent); cursor: pointer; }
+    .toggle-item span { font-size: .9rem; font-weight: 600; }
+    .style-choices .toggle-item { align-items: flex-start; }
+    .style-choices .toggle-item input { margin-top: 3px; }
+    .style-choices small { display: block; font-size: .78rem; font-weight: 400; color: var(--muted); margin-top: .2rem; line-height: 1.4; }
+    .note { font-size: .8rem; color: var(--muted); line-height: 1.6; margin: -.4rem 0 1.4rem; }
+
+    /* ── Buttons ─────────────────────────────────────── */
+    button {
+      width: 100%; margin-top: .5rem; padding: .9rem 1.6rem;
+      background: var(--black); color: var(--white); border: 2px solid var(--black); border-radius: var(--radius);
+      font-family: inherit; font-size: .85rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+      cursor: pointer; transition: background .2s, border-color .2s, color .2s;
+    }
+    button:hover { background: var(--accent); border-color: var(--accent); }
+    button:disabled, button:disabled:hover { background: var(--muted); border-color: var(--muted); cursor: not-allowed; }
+
+    /* ── Progress and messages ───────────────────────── */
+    #status { margin-top: 1.2rem; min-height: 1.4rem; font-size: .88rem; color: var(--muted); text-align: center; }
+    .error { color: var(--accent) !important; }
+    .success { color: var(--ok) !important; }
+    .progress-bar-wrap { display: none; height: 2px; margin-top: 1.2rem; background: var(--border); overflow: hidden; }
+    .progress-bar { height: 100%; width: 0; background: var(--accent); transition: width .4s; }
+
+    /* ── Footer ──────────────────────────────────────── */
+    footer {
+      background: var(--black); padding: 2rem 5%;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+      font-size: .82rem; color: rgba(255,255,255,0.35);
+    }
+    footer a { color: rgba(255,255,255,0.35); text-decoration: none; transition: color .2s; }
+    footer a:hover { color: var(--white); }
+
+    /* ── Previews: the site in four styles, side by side ─────────────────── */
+    .view-bar {
+      display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; padding: .8rem 1.5rem;
+      background: var(--black); color: var(--white); border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .view-bar h2 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; margin-right: auto; }
+    .view-bar h2 small {
+      margin-left: .8rem; font-size: .72rem; font-weight: 600; letter-spacing: .12em;
+      text-transform: uppercase; color: rgba(255,255,255,0.4);
+    }
+    .view-bar .bar-status { font-size: .85rem; color: rgba(255,255,255,0.7); }
+    .view-bar button, .view-bar a.bar-btn {
+      width: auto; margin: 0; padding: .5rem 1rem; display: inline-flex; align-items: center; gap: .4rem; line-height: 1.4;
+      font-size: .76rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; text-decoration: none;
+      border-radius: var(--radius); transition: background .2s, border-color .2s, color .2s;
+    }
+    .view-bar .ghost { background: transparent; border: 1px solid rgba(255,255,255,0.3); color: var(--white); }
+    .view-bar .ghost:hover { border-color: var(--white); background: transparent; }
+    .view-bar a.bar-btn.primary { background: var(--accent); border: 1px solid var(--accent); color: var(--white); }
+    .view-bar a.bar-btn.primary:hover { background: var(--white); border-color: var(--white); color: var(--black); }
+    #previewView, #finalView { height: 100vh; flex-direction: column; background: var(--black); }
+    #previewView:not([hidden]), #finalView:not([hidden]) { display: flex; }
+    .pv-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; padding: 2px; }
+    .pv-col { display: flex; flex-direction: column; min-width: 0; background: #1a1a1a; overflow: hidden; }
+    /* The column's header stays put; only the site below it scrolls */
+    .pv-head {
+      flex: none; display: flex; align-items: center; gap: .8rem; padding: .8rem 1rem; min-height: 5.4rem;
+      background: var(--black); color: var(--white); border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .pv-head div { flex: 1; min-width: 0; }
+    .pv-head b { display: block; font-size: .95rem; font-weight: 700; }
+    .pv-head small { display: block; font-size: .74rem; color: rgba(255,255,255,0.45); line-height: 1.35; }
+    .pv-head button {
+      width: auto; flex: none; margin: 0; padding: .5rem 1.1rem; font-size: .74rem;
+      background: var(--accent); border: 1px solid var(--accent);
+    }
+    .pv-head button:hover { background: var(--white); border-color: var(--white); color: var(--black); }
+    .pv-head button:disabled, .pv-head button:disabled:hover { background: #333; border-color: #333; color: rgba(255,255,255,0.6); }
+    .pv-frame { position: relative; flex: 1; min-height: 0; overflow: hidden; background: var(--white); }
+    /* Each site renders at desktop width, scaled down to fit its column */
+    .pv-frame iframe { position: absolute; top: 0; left: 0; width: 1280px; border: 0; transform-origin: 0 0; background: var(--white); }
+    .pv-frame .loading {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+    }
+    #finalView iframe { flex: 1; width: 100%; border: 0; background: var(--white); }
+
+    @media (max-width: 960px) {
+      main.builder { grid-template-columns: 1fr; gap: 3rem; padding-top: 3.5rem; }
+      .intro { position: static; }
+      .pv-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 80vh; overflow-y: auto; }
+    }
+    @media (max-width: 560px) {
+      .nav-tag b, .nav-cta { display: none; }
+      .card { padding: 1.6rem; }
+      .section-toggles, .style-choices { grid-template-columns: 1fr; }
+    }
+
+    /* ── Demo: inputs filled in and locked ───────────── */
+    .demo-note {
+      margin-bottom: 1.4rem; padding: .9rem 1rem; font-size: .86rem; line-height: 1.55; color: var(--text);
+      background: var(--off); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--radius);
+    }
+    input:disabled { cursor: not-allowed; background: var(--off); color: var(--text); opacity: 1; }
+    .toggle-item:has(input:disabled), .toggle-item input:disabled { cursor: not-allowed; }
+    .toggle-item:has(input:disabled):hover { border-color: var(--border); }
+    .toggle-item:has(input:disabled:checked):hover { border-color: var(--black); }
+    .file-chip {
+      display: flex; align-items: center; gap: .6rem; width: 100%; padding: .75rem 1rem;
+      background: var(--off); border: 1px solid var(--border); border-radius: var(--radius);
+      font-size: .95rem; color: var(--text); cursor: not-allowed;
+    }
+    .file-chip small { margin-left: auto; font-size: .78rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div id="builderView" style="display:contents">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <nav class="site-nav" aria-label="Rogue Coding">
+    <a href="/" class="nav-logo" aria-label="Rogue Coding — home">
+      <svg viewBox="0 0 680 680" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+        <rect width="680" height="680" rx="16" fill="#1A1A2E"/>
+        <g transform="translate(340,340)">
+          <polygon points="0,-200 173,-100 173,100 0,200 -173,100 -173,-100" fill="#0F3460" stroke="#E94560" stroke-width="6"/>
+          <polygon points="0,-160 138,-80 138,80 0,160 -138,80 -138,-80" fill="#1A1A2E"/>
+          <text x="0" y="-20" text-anchor="middle" font-family="Arial" font-weight="700" font-size="90" fill="#E94560">&lt;/&gt;</text>
+          <text x="0" y="70" text-anchor="middle" font-family="Arial" font-weight="700" font-size="52" fill="#C8D0E0" letter-spacing="8">RC</text>
+        </g>
+      </svg>
+    </a>
+    <span class="nav-tag">Site Generator <b>&mdash; Demo</b></span>
+    <a href="/#contact" class="nav-cta">Start a Project</a>
+  </nav>
+
+  <main class="builder" id="main-content">
+    <section class="intro" aria-labelledby="introHeading">
+      <p class="eyebrow">Rogue Coding &mdash; Live Demo</p>
+      <h1 class="headline" id="introHeading">Site <em>Generator.</em></h1>
+      <p class="intro-sub">See how a logo and business plan become a ready-to-deploy website. This demo uses a finished example, so it needs no sign-in.</p>
+      <ol class="steps">
+        <li><span class="step-num">01</span><div><div class="step-title">Upload</div>
+          <div class="step-desc">A logo and business plan, or the URL of the site to rebuild.</div></div></li>
+        <li><span class="step-num">02</span><div><div class="step-title">Pick a style</div>
+          <div class="step-desc">The site comes back in four styles, side by side. Click Build on one.</div></div></li>
+        <li><span class="step-num">03</span><div><div class="step-title">Host</div>
+          <div class="step-desc">Download it, or host it on GitHub Pages with its content editable in Pages CMS.</div></div></li>
+      </ol>
+    </section>
+
+  <div class="card">
+    <div class="card-title" id="cardTitle">Build a New Site</div>
+    <div class="card-sub" id="cardSub">Upload a logo and business plan — usually ready in 60 seconds</div>
+    <div class="modal-divider"></div>
+
+    <div class="demo-note">
+      <b>Demo mode.</b> The inputs are filled in with an example (Rogue Coding's own site) and locked.
+      Click <b>Build</b> to watch the steps; the four styles you get are real builds from the generator.
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tab-build" aria-selected="true" onclick="setMode('build')">Build new site</button>
+      <button type="button" role="tab" id="tab-rebuild" aria-selected="false" onclick="setMode('rebuild')">Rebuild existing site</button>
+    </div>
+
+    <div id="rebuildFields" hidden>
+      <div class="field">
+        <label>Current Site URL</label>
+        <input type="url" id="sourceUrl" value="https://roguecoding.com/" disabled />
+      </div>
+    </div>
+
+    <div id="buildFields">
+    <div class="field">
+      <label>Company Logo</label>
+      <div class="file-chip" aria-disabled="true">&#128444;&#65039; rogue-coding-logo.svg <small>2 KB</small></div>
+    </div>
+
+    <div class="field">
+      <label>Business Plan (.docx)</label>
+      <div class="file-chip" aria-disabled="true">&#128196; Rogue Coding business plan.docx <small>48 KB</small></div>
+    </div>
+    </div>
+
+    <div class="field">
+      <label>Reference Site URL <span id="refHint" class="hint">(optional — for design cues)</span></label>
+      <input type="url" id="refUrl" placeholder="None — the generator picks a look for the industry" disabled />
+    </div>
+
+    <div class="group-label">Layout</div>
+    <div class="style-choices">
+      <label class="toggle-item"><input type="radio" name="layout" value="single" checked disabled /><span>Single page<small>One scrolling page with a section for each topic</small></span></label>
+      <label class="toggle-item"><input type="radio" name="layout" value="multi" disabled /><span>Multi-page<small>A home page plus a page per section, each with its own header and SEO</small></span></label>
+    </div>
+
+    <!-- A rebuild takes its sections from the current site -->
+    <div id="sectionFields">
+    <div class="group-label">Sections to Include</div>
+    <div class="section-toggles">
+      <label class="toggle-item"><input type="checkbox" value="about"    checked disabled /><span>About</span></label>
+      <label class="toggle-item"><input type="checkbox" value="services" checked disabled /><span>Services</span></label>
+      <label class="toggle-item"><input type="checkbox" value="team"     checked disabled /><span>Team</span></label>
+      <label class="toggle-item"><input type="checkbox" value="contact"  checked disabled /><span>Contact</span></label>
+    </div>
+    <p class="note" id="sectionsNote">
+      If the business plan has its own headings (e.g. "About", "The Cabin", "Location"), the site
+      follows them instead, in the plan's order and words; Contact still adds the contact section.
+    </p>
+    </div>
+
+    <button id="submitBtn" onclick="generate()">Build</button>
+
+    <div class="progress-bar-wrap" id="progressWrap"><div class="progress-bar" id="progressBar"></div></div>
+    <div id="status"></div>
+
+  </div>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Rogue Coding &mdash; Demo</span>
+    <a href="/">roguecoding.com</a>
+  </footer>
+  </div>
+
+  <!-- Step 2: the site in four styles; Build publishes one -->
+  <div id="previewView" hidden>
+    <div class="view-bar">
+      <h2><span id="pvCompany"></span><small>Pick a style: click Build above it (demo)</small></h2>
+      <span class="bar-status" id="pvStatus" role="status"></span>
+      <button type="button" class="ghost" onclick="startOver()">Start over</button>
+    </div>
+    <div class="pv-grid" id="pvGrid"></div>
+  </div>
+
+  <!-- Step 3: the published site, working, with its files to download -->
+  <div id="finalView" hidden>
+    <div class="view-bar">
+      <h2><span id="fvCompany"></span><small id="fvStyle"></small></h2>
+      <button type="button" class="ghost" onclick="backToStyles()">&larr; Styles</button>
+      <a class="bar-btn ghost" id="fvOpen" target="_blank" rel="noopener">Open site &#8599;</a>
+      <span class="bar-status" id="fvHostStatus" role="status"></span>
+      <a class="bar-btn ghost" id="fvLive" target="_blank" rel="noopener" hidden>Hosted site &#8599;</a>
+      <a class="bar-btn ghost" id="fvEdit" href="https://app.pagescms.org/" target="_blank" rel="noopener" hidden>Edit content &#8599;</a>
+      <button type="button" class="ghost" id="fvHost" onclick="host()">&#127760; Host</button>
+      <a class="bar-btn primary" id="fvDownload" download>&#11015; Download</a>
+    </div>
+    <iframe id="fvFrame" title="Your new site"></iframe>
+  </div>
+
+  <script>
+    // ── Demo: the same three steps as the real generator, with a finished
+    // example in place of the GitHub workflow and the AI. demo/sites/{style}/
+    // holds a real single-page build of Rogue Coding in each style.
+    const DEMO = { company: "Rogue Coding", slug: "rogue-coding" };
+
+    function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+    function setStatus(msg, cls = "") {
+      const el = document.getElementById("status");
+      el.textContent = msg;
+      el.className = cls;
+    }
+
+    function setProgress(pct) {
+      document.getElementById("progressWrap").style.display = "block";
+      document.getElementById("progressBar").style.width = pct + "%";
+    }
+
+    // ── Tabs: build a new site, or rebuild one from its current URL ──────────
+    let mode = "build";
+    function setMode(next) {
+      mode = next;
+      const rebuild = mode === "rebuild";
+      document.getElementById("tab-build").setAttribute("aria-selected", String(!rebuild));
+      document.getElementById("tab-rebuild").setAttribute("aria-selected", String(rebuild));
+      document.getElementById("buildFields").hidden = rebuild;
+      document.getElementById("rebuildFields").hidden = !rebuild;
+      document.getElementById("sectionFields").hidden = rebuild;
+      document.getElementById("cardTitle").textContent = rebuild ? "Rebuild an Existing Site" : "Build a New Site";
+      document.getElementById("cardSub").textContent = rebuild
+        ? "We read the current site's content and logo, then redesign it"
+        : "Upload a logo and business plan — usually ready in 60 seconds";
+      document.getElementById("refHint").textContent = rebuild
+        ? "(optional — leave blank to keep the current site's look)"
+        : "(optional — for design cues)";
+      setStatus("");
+    }
+
+    // ── Step 2: the four styles ──────────────────────────────────────────────
+    const STYLES = [
+      ["auto",     "Auto",     "Follows the reference site, or suits the industry"],
+      ["simple",   "Simple",   "Light and calm, lots of white space"],
+      ["modern",   "Modern",   "Bold type, dark or vivid, rounded"],
+      ["business", "Business", "Solid brand colours, classic fonts"],
+    ];
+    let current = null;   // { style, name } once a style is built
+
+    function showView(id) {
+      for (const v of ["builderView", "previewView", "finalView"])
+        document.getElementById(v).hidden = v !== id;
+      document.getElementById("builderView").style.display = id === "builderView" ? "contents" : "none";
+      window.scrollTo(0, 0);
+    }
+
+    function fitFrames() {
+      for (const f of document.querySelectorAll(".pv-frame iframe")) {
+        const box = f.parentElement, scale = box.clientWidth / 1280;
+        f.style.transform = `scale(${scale})`;
+        f.style.height = (box.clientHeight / scale) + "px";
+      }
+    }
+    addEventListener("resize", fitFrames);
+
+    function showPreviews() {
+      document.getElementById("pvCompany").textContent = DEMO.company;
+      document.getElementById("pvStatus").textContent = "";
+      const grid = document.getElementById("pvGrid");
+      grid.innerHTML = "";
+      for (const [key, name, note] of STYLES) {
+        const col = document.createElement("section");
+        col.className = "pv-col";
+        col.innerHTML = `
+          <header class="pv-head">
+            <div><b></b><small></small></div>
+            <button type="button" data-style="${key}">Build</button>
+          </header>
+          <div class="pv-frame"><div class="loading">Loading…</div>
+            <iframe loading="eager"></iframe></div>`;
+        col.querySelector("b").textContent = name;
+        col.querySelector("small").textContent = note;
+        const frame = col.querySelector("iframe");
+        frame.title = `${name} style preview`;
+        frame.src = `sites/${key}/`;
+        col.querySelector("button").addEventListener("click", () => publish(key, name));
+        grid.appendChild(col);
+      }
+      showView("previewView");
+      fitFrames();
+    }
+
+    function setBuildButtons(disabled, busyStyle) {
+      for (const b of document.querySelectorAll(".pv-head button")) {
+        b.disabled = disabled;
+        b.textContent = b.dataset.style === busyStyle ? "Building…" : "Build";
+      }
+    }
+
+    async function publish(style, name) {
+      const status = document.getElementById("pvStatus");
+      setBuildButtons(true, style);
+      status.textContent = `Building the ${name} site…`;
+      await sleep(2500);
+      status.textContent = "Publishing…";
+      await sleep(1500);
+      setBuildButtons(false);
+      status.textContent = "";
+      showFinal(style, name);
+    }
+
+    // ── Step 3: the finished site ────────────────────────────────────────────
+    function showFinal(style, name) {
+      current = { style, name };
+      const site = `sites/${style}/`;
+      document.getElementById("fvCompany").textContent = DEMO.company;
+      document.getElementById("fvStyle").textContent = `${name} style`;
+      document.getElementById("fvOpen").href = site;
+      const dl = document.getElementById("fvDownload");
+      dl.href = `downloads/${DEMO.slug}-${style}.zip`;
+      dl.setAttribute("download", `${DEMO.slug}-${style}.zip`);
+      document.getElementById("fvFrame").src = site;
+      document.getElementById("fvHostStatus").textContent = "";
+      document.getElementById("fvLive").hidden = true;
+      document.getElementById("fvEdit").hidden = true;
+      showView("finalView");
+    }
+
+    // ── Host: the real tool gives the site its own repo and a Pages CMS
+    // login for the client; the demo only walks through the steps ──────────
+    async function host() {
+      const btn = document.getElementById("fvHost");
+      const status = document.getElementById("fvHostStatus");
+      btn.disabled = true;
+      btn.textContent = "Hosting…";
+      status.textContent = "Setting up the site's repository…";
+      await sleep(2000);
+      status.textContent = "Publishing to GitHub Pages… (a minute or two)";
+      await sleep(2500);
+      status.textContent = "Demo: hosting is off here. The real tool gives the client a live site they can edit.";
+      btn.disabled = false;
+      btn.innerHTML = "&#127760; Host";
+    }
+
+    function backToStyles() { showView("previewView"); fitFrames(); }
+    function startOver() {
+      current = null;
+      document.getElementById("pvGrid").innerHTML = "";
+      setStatus("");
+      document.getElementById("progressWrap").style.display = "none";
+      showView("builderView");
+    }
+
+    // ── Step 1: walk through building the content and the four previews ──────
+    async function generate() {
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      try {
+        if (mode === "build") {
+          setStatus("Encoding files…"); setProgress(10);
+          await sleep(900);
+          setStatus("Uploading files to GitHub…"); setProgress(25);
+          await sleep(1400);
+        } else {
+          setStatus("Reading the current site…"); setProgress(20);
+          await sleep(1800);
+        }
+        setStatus("Starting…"); setProgress(35);
+        await sleep(1200);
+        setStatus("Writing the site and drawing four styles… (queued)"); setProgress(45);
+        await sleep(1500);
+        for (let tick = 0; tick < 10; tick++) {
+          setStatus("Writing the site and drawing four styles… (in_progress)");
+          setProgress(Math.min(47 + tick * 4, 85));
+          await sleep(800);
+        }
+        setStatus("Publishing the previews…"); setProgress(90);
+        await sleep(1500);
+        setProgress(100);
+        setStatus("");
+        document.getElementById("progressWrap").style.display = "none";
+        showPreviews();
+      } finally {
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
+# The demo's example sites are copies of this site
+Disallow: /demo/sites/
+Disallow: /demo/downloads/
 
 # REPLACE YOURDOMAIN.com with your actual domain
 Sitemap: https://www.YOURDOMAIN.com/sitemap.xml

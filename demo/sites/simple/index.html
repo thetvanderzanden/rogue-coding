@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex" data-preview />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ============================================================
+    PRIMARY SEO
+    REPLACE: title, description, keywords, canonical URL
+  ============================================================ -->
+  <title>Rogue Coding | Built Different. Delivered Fast. | Portland, Oregon</title>
+  <meta name="description" content="Rogue Coding provides AI-powered, professionally designed websites for small businesses." />
+  <meta name="keywords" content="AI website, fast web design, small business sites, monthly hosting, content updates" />
+  <meta name="author" content="Rogue Coding" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <link rel="canonical" href="https://www.roguecoding.com/" />
+
+  <!-- ============================================================
+    OPEN GRAPH — controls how the page looks when shared on
+    Facebook, LinkedIn, Slack, etc.
+    REPLACE: title, description, image URL, site name
+  ============================================================ -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.roguecoding.com/" />
+  <meta property="og:title" content="Rogue Coding | Built Different. Delivered Fast." />
+  <meta property="og:description" content="AI‑powered, professionally designed websites delivered instantly for small businesses, with affordable hosting and ongoing support." />
+  <meta property="og:image" content="https://www.roguecoding.com/logo.svg" />
+  <meta property="og:image:width" content="800" />
+  <meta property="og:image:height" content="800" />
+  <meta property="og:image:alt" content="Rogue Coding Logo" />
+  <meta property="og:site_name" content="Rogue Coding" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- ============================================================
+    TWITTER CARD
+    REPLACE: title, description, image URL
+  ============================================================ -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Rogue Coding | Built Different. Delivered Fast." />
+  <meta name="twitter:description" content="AI‑powered, professionally designed websites delivered instantly for small businesses, with affordable hosting and ongoing support." />
+  <meta name="twitter:image" content="https://www.roguecoding.com/logo.svg" />
+  <meta name="twitter:image:alt" content="Rogue Coding Logo" />
+
+  <!-- ============================================================
+    GEO / LOCAL SEO
+    REPLACE: region (US-OR), placename, coordinates (lat;lng)
+    Find coordinates: maps.google.com → right-click your location
+  ============================================================ -->
+  <meta name="geo.region" content="US-OR" />
+  <meta name="geo.placename" content="Portland, Oregon" />
+  <meta name="geo.position" content="45.5152;-122.6784" />
+  <meta name="ICBM" content="45.5152, -122.6784" />
+
+  <!-- ============================================================
+    JSON-LD STRUCTURED DATA
+    Helps Google show rich results (business info, breadcrumbs, etc.)
+    REPLACE all CAPS placeholders below
+  ============================================================ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LocalBusiness",
+        "@id": "https://www.roguecoding.com/#business",
+        "name": "Rogue Coding",
+        "description": "FULL BUSINESS Rogue Coding provides AI-powered, professionally designed websites for small businesses.",
+        "url": "https://www.roguecoding.com",
+        "logo": "https://www.roguecoding.com/logo.svg",
+        "image": "https://www.roguecoding.com/logo.svg",
+        "email": "websites@roguecoding.com",
+        "telephone": "+1-503-395-7469",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Portland",
+          "addressRegion": "OR",
+          "addressCountry": "US"
+        },
+        "areaServed": [
+          { "@type": "City", "name": "Portland" },
+          { "@type": "State", "name": "Oregon" }
+        ],
+        "priceRange": "$$",
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Services",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI-Powered Website Creation" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Monthly Hosting & Maintenance" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Content Updates & Site Refresh" } }
+          ]
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.roguecoding.com/#website",
+        "url": "https://www.roguecoding.com",
+        "name": "Rogue Coding",
+        "publisher": { "@id": "https://www.roguecoding.com/#business" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://www.roguecoding.com/#webpage",
+        "url": "https://www.roguecoding.com",
+        "name": "Rogue Coding | Built Different. Delivered Fast. | Portland, Oregon",
+        "isPartOf": { "@id": "https://www.roguecoding.com/#website" },
+        "about": { "@id": "https://www.roguecoding.com/#business" },
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.roguecoding.com/" }
+          ]
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- REPLACE href with path to your favicon -->
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" />
+  <style>
+    /* ============================================================
+      THEME — every look-and-feel setting is a variable or a body class.
+      The generator (injector.py + design.py) sets them per site:
+        --color-primary / --color-accent / --color-action : brand colors
+        --on-* : readable text color on each brand color (computed)
+        --shade: black or white, whichever deepens --color-primary away from its text
+        --mark : brand color for bars/icons/avatars, visible on the page background
+        --ink  : brand color readable as small text on the page background
+        body classes: mode-*, hero-*, herobg-*, corners-*, buttons-*,
+                      cards-*, headings-*
+    ============================================================ */
+    :root {
+      --color-primary: #0e0e0e;   /* REPLACE with brand primary */
+      --color-accent: #e94560;   /* REPLACE with brand accent  */
+      --color-action: #e94560;   /* REPLACE with brand action  */
+
+      --on-primary: #FFFFFF;
+      --on-accent:  #111118;
+      --on-action:  #111118;
+      --shade:      #000000;
+      --mark:       #e94560;
+      --on-mark:    #111118;
+      --ink:        #d23e56;
+      --font-heading: 'Inter', system-ui, sans-serif;
+      --font-body:    'Inter', system-ui, sans-serif;
+      --heading-weight: 800;
+      --heading-transform: none;
+      --heading-tracking: -0.01em;
+
+      --radius: 10px;
+      --radius-lg: 16px;
+      --btn-radius: 8px;
+
+      /* light mode (default) */
+      --bg:        #FFFFFF;
+      --surface:   #F6F6F8;
+      --card:      #FFFFFF;
+      --text:      #2D2D3A;
+      --text-light:#666680;
+      --heading:   #15151F;
+      --border:    rgba(0,0,0,0.09);
+      --footer-bg: #111118;
+    }
+
+    body.mode-dark {
+      --bg:        #0D0D11;
+      --surface:   #15151B;
+      --card:      #1B1B23;
+      --text:      #E4E4EA;
+      --text-light:#9C9CAC;
+      --heading:   #FFFFFF;
+      --border:    rgba(255,255,255,0.11);
+      --footer-bg: #060608;
+    }
+
+    body.corners-sharp { --radius: 0; --radius-lg: 0; --btn-radius: 0; }
+    body.corners-soft  { --radius: 8px; --radius-lg: 14px; --btn-radius: 8px; }
+    body.corners-round { --radius: 16px; --radius-lg: 26px; --btn-radius: 14px; }
+    body.corners-pill  { --radius: 18px; --radius-lg: 28px; --btn-radius: 999px; }
+
+    body.headings-upper { --heading-transform: uppercase; --heading-tracking: 0.03em; }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4, .section-title, .nav-brand .name, .stat-number {
+      font-family: var(--font-heading);
+      font-weight: var(--heading-weight);
+      text-transform: var(--heading-transform);
+      letter-spacing: var(--heading-tracking);
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: color-mix(in srgb, var(--bg) 94%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px;
+    }
+
+    .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .nav-logo img { height: 44px; width: 44px; object-fit: contain; }
+    .nav-brand { display: flex; flex-direction: column; line-height: 1.15; }
+    .nav-brand .name { font-size: 1rem; color: var(--heading); }
+    .nav-brand .sub {
+      font-size: 0.72rem; color: var(--text-light);
+      letter-spacing: 0.06em; text-transform: uppercase;
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; font-size: 0.9rem; font-weight: 500;
+      color: var(--heading); transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    .nav-cta {
+      background: var(--color-action);
+      color: var(--on-action) !important;
+      border: 2px solid var(--color-action);
+      padding: 0.45rem 1.2rem; border-radius: var(--btn-radius); font-weight: 600 !important;
+    }
+    .nav-links a.nav-cta:hover { color: var(--on-action); filter: brightness(1.08); }
+
+    /* HERO — background variants */
+    .hero {
+      --hero-bg: var(--color-primary);
+      --hero-bg-solid: var(--color-primary);
+      --hero-text: var(--on-primary);
+      min-height: 92vh;
+      display: flex; align-items: center;
+      background: var(--hero-bg);
+      color: var(--hero-text);
+      padding: 110px 5% 70px;
+      position: relative; overflow: hidden;
+    }
+
+    body.herobg-gradient .hero {
+      --hero-bg: linear-gradient(135deg,
+        color-mix(in srgb, var(--color-primary) 70%, var(--shade)) 0%,
+        var(--color-primary) 55%,
+        color-mix(in srgb, var(--color-primary) 65%, var(--color-accent)) 100%);
+    }
+    body.herobg-gradient .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 75% 45%, color-mix(in srgb, var(--color-accent) 28%, transparent) 0%, transparent 60%),
+        radial-gradient(ellipse at 15% 85%, color-mix(in srgb, var(--color-action) 24%, transparent) 0%, transparent 55%);
+    }
+
+    body.herobg-plain .hero {
+      --hero-bg: var(--bg);
+      --hero-bg-solid: var(--bg);
+      --hero-text: var(--heading);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-inner {
+      position: relative; z-index: 1;
+      display: flex; align-items: center; gap: 5%;
+      max-width: 1200px; margin: 0 auto; width: 100%;
+    }
+
+    .hero-text { flex: 1; }
+
+    .hero-badge {
+      display: inline-block;
+      background: color-mix(in srgb, var(--hero-text) 8%, transparent);
+      border: 1px solid color-mix(in srgb, var(--hero-text) 28%, transparent);
+      color: var(--hero-text);
+      font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.4rem 1rem; border-radius: var(--btn-radius); margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.6rem);
+      color: var(--hero-text);
+      line-height: 1.12; margin-bottom: 1.5rem;
+    }
+
+    .hero h1 span { color: var(--color-accent); }
+
+    .hero p {
+      font-size: 1.1rem; color: color-mix(in srgb, var(--hero-text) 80%, transparent);
+      max-width: 560px; margin-bottom: 2.5rem; line-height: 1.75;
+    }
+
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .hero-logo {
+      flex-shrink: 0; width: clamp(200px, 28vw, 340px);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-logo img {
+      width: 100%; border-radius: var(--radius-lg);
+      filter: drop-shadow(0 10px 40px rgba(0,0,0,0.35));
+    }
+
+    /* HERO — layout variants (split is the base layout above) */
+    body.hero-centered .hero-inner { flex-direction: column; text-align: center; gap: 2rem; }
+    body.hero-centered .hero-logo { width: clamp(120px, 14vw, 180px); order: -1; }
+    body.hero-centered .hero p { margin-left: auto; margin-right: auto; }
+    body.hero-centered .hero-actions { justify-content: center; }
+    body.hero-centered .hero h1 { font-size: clamp(2.2rem, 5.5vw, 4.2rem); }
+
+    body.hero-minimal .hero { min-height: 78vh; align-items: flex-end; padding-bottom: 90px; }
+    body.hero-minimal .hero-logo { display: none; }
+    body.hero-minimal .hero h1 { font-size: clamp(2.6rem, 7.5vw, 6rem); line-height: 1.02; max-width: 16ch; }
+    body.hero-minimal .hero p { font-size: 1.2rem; max-width: 640px; }
+
+    /* HERO — photo background (when the reference site opens with a photo).
+       A brand-tinted dark wash keeps the white text readable on any photo. */
+    body.has-hero-photo .hero {
+      --hero-text: #FFFFFF; --hero-bg-solid: #111111;
+      background: #111111; border-bottom: 0;
+    }
+    .hero-photo {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center; z-index: 0;
+    }
+    /* above the photo (z 0), below the text (.hero-inner, z 1, later in the page) */
+    body.has-hero-photo .hero::before {
+      content: ''; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(105deg,
+        color-mix(in srgb, color-mix(in srgb, var(--color-primary) 35%, #000) 88%, transparent) 0%,
+        color-mix(in srgb, color-mix(in srgb, var(--color-primary) 30%, #000) 62%, transparent) 55%,
+        rgb(0 0 0 / 0.30) 100%);
+    }
+    body.has-hero-photo.hero-centered .hero::before,
+    body.has-hero-photo.hero-minimal .hero::before {
+      background: linear-gradient(180deg, rgb(0 0 0 / 0.35) 0%,
+        color-mix(in srgb, color-mix(in srgb, var(--color-primary) 30%, #000) 78%, transparent) 100%);
+    }
+    body.has-hero-photo.hero-split .hero-logo { display: none; }
+    body.has-hero-photo .hero h1, body.has-hero-photo .hero p { text-shadow: 0 1px 18px rgb(0 0 0 / 0.35); }
+    body.has-hero-photo .hero p { color: rgb(255 255 255 / 0.9); }
+    .photo-credit { font-size: 0.75rem; margin-top: 0.4rem; opacity: 0.8; }
+
+    /* BUTTONS */
+    .btn-primary, .contact-cta, .form-submit {
+      background: var(--color-action);
+      color: var(--on-action);
+      border: 2px solid var(--color-action);
+      text-decoration: none; cursor: pointer; font-family: inherit;
+      padding: 0.85rem 2rem; border-radius: var(--btn-radius);
+      font-weight: 700; font-size: 1rem;
+      transition: transform 0.2s, box-shadow 0.2s, filter 0.2s, background 0.2s, color 0.2s;
+    }
+    .btn-primary:hover, .contact-cta:hover, .form-submit:hover {
+      transform: translateY(-2px); filter: brightness(1.08);
+      box-shadow: 0 8px 24px color-mix(in srgb, var(--color-action) 35%, transparent);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 2px solid color-mix(in srgb, var(--hero-text) 35%, transparent);
+      color: var(--hero-text); text-decoration: none;
+      padding: 0.85rem 2rem; border-radius: var(--btn-radius);
+      font-weight: 600; font-size: 1rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-secondary:hover {
+      background: color-mix(in srgb, var(--hero-text) 10%, transparent);
+      border-color: var(--hero-text);
+    }
+
+    body.buttons-outline .btn-primary {
+      background: transparent; color: var(--hero-text); border-color: var(--hero-text);
+    }
+    body.buttons-outline .btn-primary:hover {
+      background: var(--hero-text); color: var(--hero-bg-solid); box-shadow: none; filter: none;
+    }
+    body.buttons-outline .nav-cta {
+      background: transparent; color: var(--heading) !important; border-color: var(--heading);
+    }
+    body.buttons-outline .nav-links a.nav-cta:hover { background: var(--heading); color: var(--bg) !important; filter: none; }
+    body.buttons-outline .contact-cta {
+      background: transparent; color: var(--on-primary); border-color: var(--on-primary);
+    }
+    body.buttons-outline .contact-cta:hover { background: var(--on-primary); color: var(--color-primary); filter: none; }
+
+    /* STATS BAR */
+    .stats-bar { background: var(--bg); border-bottom: 1px solid var(--border); padding: 2rem 5%; }
+    .stats-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: space-around; flex-wrap: wrap; gap: 1.5rem;
+    }
+    .stat { text-align: center; }
+    .stat-number { font-size: 2rem; color: var(--ink); }
+    .stat-label { font-size: 0.85rem; color: var(--text-light); margin-top: 0.25rem; }
+
+    /* SECTIONS */
+    section { padding: 6rem 5%; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--ink); margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      color: var(--heading); margin-bottom: 1rem; line-height: 1.2;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem; color: var(--text-light);
+      max-width: 580px; line-height: 1.7; margin-bottom: 3rem;
+    }
+
+    /* ABOUT */
+    #about { background: var(--surface); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .about-text p { color: var(--text); line-height: 1.8; margin-bottom: 1.2rem; }
+    .about-highlights { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .highlight-card {
+      background: var(--card);
+      border-left: 4px solid var(--mark);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 1.2rem 1.5rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .highlight-card :is(h2,h3) { font-size: 1rem; color: var(--heading); margin-bottom: 0.4rem; }
+    .highlight-card p { font-size: 0.92rem; color: var(--text-light); line-height: 1.6; }
+
+    /* SERVICES */
+    #services { background: var(--bg); }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.75rem; }
+
+    .service-card {
+      background: var(--surface); border-radius: var(--radius-lg); padding: 2rem;
+      border: 1px solid transparent;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    }
+    .service-card:hover {
+      border-color: var(--mark);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    }
+
+    .service-icon {
+      width: 52px; height: 52px; border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; margin-bottom: 1.2rem;
+      background: color-mix(in srgb, var(--mark) 16%, transparent);
+    }
+
+    .service-card :is(h2,h3) { font-size: 1.05rem; color: var(--heading); margin-bottom: 0.6rem; }
+    .service-card p { font-size: 0.9rem; color: var(--text-light); line-height: 1.65; }
+
+    /* TEAM */
+    #team { background: var(--surface); }
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; }
+    .team-card { background: var(--card); border-radius: var(--radius-lg); padding: 2rem; text-align: center; }
+
+    .team-avatar {
+      width: 80px; height: 80px; border-radius: 50%;
+      margin: 0 auto 1.2rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; font-weight: 800; color: var(--on-mark);
+      background: var(--mark);
+    }
+    body.corners-sharp .team-avatar { border-radius: 0; }
+
+    .team-card :is(h2,h3) { font-size: 1.05rem; color: var(--heading); }
+    .team-card .role { font-size: 0.82rem; color: var(--ink); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin: 0.35rem 0 0.8rem; }
+    .team-card p { font-size: 0.88rem; color: var(--text-light); line-height: 1.65; }
+
+    /* CARD STYLE — bordered: flat cards with outlines instead of fills */
+    body.cards-bordered .service-card,
+    body.cards-bordered .team-card,
+    body.cards-bordered .highlight-card {
+      background: transparent; box-shadow: none;
+      border: 1px solid color-mix(in srgb, var(--mark) 35%, var(--border));
+    }
+    body.cards-bordered .highlight-card { border-left: 4px solid var(--mark); }
+    body.cards-bordered .service-card:hover { border-color: var(--mark); box-shadow: none; }
+
+    /* CONTACT */
+    #contact {
+      background: linear-gradient(135deg, var(--color-primary) 0%, color-mix(in srgb, var(--color-primary) 72%, var(--shade)) 100%);
+      text-align: center;
+    }
+    #contact .section-title { color: var(--on-primary); }
+    #contact .section-tag { color: color-mix(in srgb, var(--on-primary) 75%, transparent); }
+
+    .contact-subtitle {
+      font-size: 1.05rem; color: color-mix(in srgb, var(--on-primary) 75%, transparent);
+      max-width: 560px; margin: 0 auto 3rem; line-height: 1.75;
+    }
+
+    .contact-cards { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 3rem; }
+
+    .contact-card {
+      background: color-mix(in srgb, var(--on-primary) 9%, transparent);
+      border: 1px solid color-mix(in srgb, var(--on-primary) 22%, transparent);
+      border-radius: var(--radius); padding: 1.5rem 2rem; min-width: 220px;
+      text-decoration: none; transition: background 0.2s;
+    }
+    .contact-card:hover { background: color-mix(in srgb, var(--on-primary) 16%, transparent); }
+    .contact-card-icon { font-size: 1.6rem; margin-bottom: 0.75rem; }
+    .contact-card-label { font-size: 0.75rem; color: color-mix(in srgb, var(--on-primary) 60%, transparent); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.4rem; }
+    .contact-card-value { font-size: 0.95rem; color: var(--on-primary); font-weight: 600; }
+
+    .contact-cta { display: inline-block; padding: 1rem 2.5rem; }
+
+    /* GRADIENT DIVIDER */
+    .gradient-divider {
+      height: 4px;
+      background: linear-gradient(90deg, var(--color-primary), var(--color-accent), var(--color-action));
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--footer-bg); color: rgba(255,255,255,0.55);
+      padding: 2rem 5%; text-align: center; font-size: 0.85rem;
+    }
+    footer a { color: rgba(255,255,255,0.7); text-decoration: none; }
+    footer a:hover { color: #FFFFFF; }
+    .footer-social { display: flex; justify-content: center; gap: 0.4rem; margin-bottom: 0.8rem; }
+    .footer-social a {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 40px; height: 40px; border-radius: 50%; transition: background 0.2s, color 0.2s;
+    }
+    .footer-social a:hover, .footer-social a:focus-visible { background: rgba(255,255,255,0.12); }
+    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem 1.2rem; margin-bottom: 0.8rem; }
+    .footer-links a { display: inline-block; padding: 0.35rem 0; }
+
+    /* MODAL */
+    .modal-backdrop[hidden] { display: none; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(10,10,20,0.7);
+      backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 1rem;
+      opacity: 0; transition: opacity 0.25s;
+    }
+    .modal-backdrop.open { opacity: 1; }
+
+    .modal-box {
+      background: var(--card); color: var(--text); border-radius: var(--radius-lg);
+      width: 100%; max-width: 580px;
+      max-height: 90vh; overflow-y: auto;
+      padding: 2.5rem; position: relative;
+      transform: translateY(24px); transition: transform 0.25s;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+    }
+    .modal-backdrop.open .modal-box { transform: translateY(0); }
+
+    .modal-close {
+      position: absolute; top: 1.25rem; right: 1.25rem;
+      background: var(--surface); border: none; cursor: pointer;
+      width: 34px; height: 34px; border-radius: 50%;
+      font-size: 1.2rem; color: var(--text-light);
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s, color 0.2s;
+    }
+    .modal-close:hover { background: var(--color-accent); color: var(--on-accent); }
+
+    .modal-header h2 { font-size: 1.5rem; color: var(--heading); }
+    .modal-header p { font-size: 0.92rem; color: var(--text-light); margin-top: 0.4rem; }
+
+    .modal-divider {
+      height: 3px; border-radius: 2px;
+      background: linear-gradient(90deg, var(--color-primary), var(--color-accent), var(--color-action));
+      margin: 1.25rem 0;
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-row > * { min-width: 0; }   /* let inputs shrink to their column */
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+
+    .form-group label {
+      font-size: 0.82rem; font-weight: 600; color: var(--heading);
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%; min-width: 0;
+      padding: 0.7rem 1rem; border: 1.5px solid var(--border);
+      border-radius: var(--radius); font-size: 0.95rem; font-family: inherit;
+      color: var(--text); background: var(--bg);
+      transition: border-color 0.2s, box-shadow 0.2s; outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--color-action);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-action) 22%, transparent);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 110px; }
+
+    .form-submit { width: 100%; padding: 0.9rem 2rem; }
+    .form-submit:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+    .form-state { display: none; text-align: center; padding: 2rem 1rem; }
+    .form-state.visible { display: block; }
+    .form-state-icon { font-size: 3rem; margin-bottom: 1rem; }
+    .form-state h3 { font-size: 1.3rem; color: var(--heading); margin-bottom: 0.5rem; }
+    .form-state p { color: var(--text-light); font-size: 0.95rem; }
+    .form-state a { color: var(--ink); }
+    .form-state.error h3 { color: var(--ink); }
+
+    /* SECTIONS FROM THE BUSINESS PLAN (doc_outline.py): the plan's own headings,
+       text, lists, facts table and reviews, in the plan's order */
+    /* (with the ids too: the template's #about/#services colors would win otherwise) */
+    .doc-section:nth-of-type(odd), #about.doc-section:nth-of-type(odd),
+    #services.doc-section:nth-of-type(odd), #team.doc-section:nth-of-type(odd) { background: var(--bg); }
+    .doc-section:nth-of-type(even), #about.doc-section:nth-of-type(even),
+    #services.doc-section:nth-of-type(even), #team.doc-section:nth-of-type(even) { background: var(--surface); }
+    .doc-section .section-title { margin-bottom: 1.75rem; }
+    .doc-text { max-width: 760px; }
+    .doc-text p { font-size: 1.05rem; line-height: 1.85; color: var(--text); margin-bottom: 1.1rem; }
+    .doc-subheading { font-size: 1.25rem; color: var(--heading); margin: 2.75rem 0 1.25rem; }
+    .doc-checklist { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr);
+                     column-gap: 3rem; max-width: 980px; }
+    .doc-checklist li { position: relative; padding: 0.95rem 0 0.95rem 2rem; border-bottom: 1px solid var(--border);
+                        line-height: 1.6; color: var(--text); }
+    .doc-checklist li::before { content: "✓"; position: absolute; left: 0.2rem; top: 0.95rem; color: var(--ink); font-weight: 700; }
+    .doc-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin: 0; }
+    .doc-facts > div { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+                       padding: 1.1rem 1.25rem; }
+    .doc-section:nth-of-type(even) .doc-facts > div { background: var(--bg); }
+    .doc-section:nth-of-type(odd) .doc-facts > div { background: var(--surface); }
+    .doc-facts dt { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+                    color: var(--ink); margin-bottom: 0.35rem; }
+    .doc-facts dd { margin: 0; color: var(--heading); line-height: 1.5; }
+    .doc-quote { margin: 0; max-width: 820px; padding: 0.5rem 0 0.5rem 2rem; border-left: 4px solid var(--color-accent); }
+    .doc-quote p { font-family: var(--font-heading); font-size: clamp(1.2rem, 2.2vw, 1.55rem); line-height: 1.55;
+                   color: var(--heading); }
+    @media (max-width: 760px) { .doc-checklist { grid-template-columns: 1fr; } }
+    .doc-checklist + .doc-cards, .doc-cards + .doc-checklist { margin-top: 2rem; }
+
+    /* SECTION LAYOUTS (body.about-* / body.services-*): same markup, different arrangement */
+    .highlights-title { display: none; }
+
+    /* About: stacked = text on top, the three cards in a row */
+    body.about-stacked .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    body.about-stacked .about-text { max-width: 760px; margin: 0 auto; text-align: center; }
+    body.about-stacked .about-highlights { display: grid; grid-template-columns: repeat(3, 1fr); }
+    body.about-stacked .highlight-card { border-left: 0 !important; border-top: 4px solid var(--mark); border-radius: var(--radius); }
+
+    /* About: reversed = cards on the left, text on the right */
+    body.about-reversed .about-text { order: 2; }
+    body.about-reversed .about-highlights { order: 1; }
+    body.about-reversed .highlight-card { border-left: 0 !important; border-right: 4px solid var(--mark); border-radius: var(--radius) 0 0 var(--radius); }
+
+    /* About: band = text, then a brand-color "Why choose us" band */
+    body.about-band .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    body.about-band .about-text { max-width: 820px; }
+    body.about-band .about-highlights {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem;
+      background: linear-gradient(135deg, var(--color-primary), color-mix(in srgb, var(--color-primary) 75%, var(--shade)));
+      border-radius: var(--radius-lg); padding: 2.5rem;
+    }
+    body.about-band .highlights-title {
+      display: block; grid-column: 1 / -1; margin-bottom: 0.25rem;
+      font-family: var(--font-heading); font-weight: var(--heading-weight); font-size: 1.4rem;
+      text-transform: var(--heading-transform); color: var(--on-primary);
+    }
+    body.about-band .highlight-card {
+      background: color-mix(in srgb, var(--on-primary) 9%, transparent); box-shadow: none;
+      border: 1px solid color-mix(in srgb, var(--on-primary) 20%, transparent) !important;
+      border-top: 3px solid var(--color-accent) !important; border-radius: var(--radius);
+    }
+    body.about-band .highlight-card :is(h2,h3) { color: var(--on-primary); }
+    body.about-band .highlight-card p { color: color-mix(in srgb, var(--on-primary) 82%, transparent); }
+
+    /* Services: list = quiet rows, icon beside name and description */
+    body.services-list .services-grid { grid-template-columns: 1fr; gap: 0; max-width: 900px; }
+    body.services-list .service-card {
+      display: grid; grid-template-columns: 52px 1fr; column-gap: 1.5rem; align-items: start;
+      background: none; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; padding: 1.75rem 0;
+    }
+    body.services-list .service-card:first-child { border-top: 1px solid var(--border); }
+    body.services-list .service-card:hover { transform: none; box-shadow: none; border-color: var(--border); }
+    body.services-list .service-icon { grid-row: span 2; margin-bottom: 0; }
+    body.services-list .service-card :is(h2,h3) { font-size: 1.15rem; margin-bottom: 0.35rem; }
+
+    /* Services: numbered = large 01 / 02 / 03 rows */
+    body.services-numbered .services-grid { grid-template-columns: 1fr; gap: 0; counter-reset: svc; }
+    body.services-numbered .service-card {
+      counter-increment: svc;
+      display: grid; grid-template-columns: 7rem 1fr 1.3fr; column-gap: 2rem; align-items: baseline;
+      background: none; border: 0; border-top: 1px solid var(--border); border-radius: 0; padding: 2.25rem 0;
+    }
+    body.services-numbered .service-card:last-child { border-bottom: 1px solid var(--border); }
+    body.services-numbered .service-card::before {
+      content: counter(svc, decimal-leading-zero);
+      font-family: var(--font-heading); font-weight: var(--heading-weight); font-size: 3rem; line-height: 1;
+      color: var(--mark);
+    }
+    body.services-numbered .service-card:hover { transform: none; box-shadow: none; border-color: var(--border); }
+    body.services-numbered .service-card:hover :is(h2,h3) { color: var(--ink); }
+    body.services-numbered .service-icon { display: none; }
+    body.services-numbered .service-card :is(h2,h3) { font-size: clamp(1.3rem, 2.4vw, 1.9rem); margin: 0; transition: color 0.2s; }
+    body.services-numbered .service-card p { font-size: 1rem; }
+
+    /* Services: checklist = two columns of check-marked items */
+    body.services-checklist .services-grid { grid-template-columns: repeat(2, 1fr); column-gap: 3.5rem; row-gap: 0; }
+    body.services-checklist .service-card {
+      display: grid; grid-template-columns: 2rem 1fr; column-gap: 1rem;
+      background: none; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; padding: 1.4rem 0;
+    }
+    body.services-checklist .service-card::before {
+      content: "✓"; grid-row: span 2;
+      width: 2rem; height: 2rem; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--mark); color: var(--on-mark); font-weight: 700; font-size: 0.95rem;
+    }
+    body.services-checklist .service-card:hover { transform: none; box-shadow: none; border-color: var(--border); }
+    body.services-checklist .service-icon { display: none; }
+    body.services-checklist .service-card :is(h2,h3) { margin-bottom: 0.3rem; }
+
+    /* MULTI-PAGE LAYOUT: page headers, breadcrumb, home page cards, call to action */
+    .nav-links a[aria-current="page"]:not(.nav-cta) { color: var(--ink); box-shadow: inset 0 -2px 0 var(--mark); padding-bottom: 4px; }
+    /* body + two classes: outranks body.hero-minimal .hero (78vh) and the other hero variants */
+    body .hero.page-hero { min-height: 0; padding: 150px 5% 70px; align-items: flex-end; }
+    body .hero.page-hero h1 { font-size: clamp(2rem, 4.5vw, 3.3rem); line-height: 1.1; max-width: 22ch; margin-bottom: 1rem; }
+    body.hero-centered .hero.page-hero h1 { margin-left: auto; margin-right: auto; }
+    .hero.page-hero p { max-width: 680px; margin-bottom: 0; }
+    .breadcrumb { font-size: 0.85rem; margin-bottom: 1.25rem; color: color-mix(in srgb, var(--hero-text) 70%, transparent); }
+    .breadcrumb a { color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; }
+    .breadcrumb a:hover { color: var(--hero-text); }
+    #contact .breadcrumb { color: color-mix(in srgb, var(--on-primary) 70%, transparent); }
+    #contact .breadcrumb a:hover { color: var(--on-primary); }
+    section.contact-page { padding-top: 150px; min-height: 80vh; }
+    body.page-about .about-grid { align-items: start; }
+    #contact h1.section-title { font-size: clamp(2rem, 4.5vw, 3.3rem); }
+
+    .explore-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.5rem; }
+    .explore-card {
+      display: flex; flex-direction: column; gap: 0.6rem; text-decoration: none;
+      background: var(--surface); border-radius: var(--radius-lg); padding: 2rem;
+      border-top: 4px solid var(--mark); box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .explore-card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+    .explore-card :is(h2,h3) { font-size: 1.15rem; color: var(--heading); }
+    .explore-card p { font-size: 0.92rem; color: var(--text-light); line-height: 1.6; flex: 1; }
+    .explore-more { font-size: 0.85rem; font-weight: 700; color: var(--ink); }
+    body.cards-bordered .explore-card { box-shadow: none; border: 1px solid color-mix(in srgb, var(--mark) 35%, var(--border)); border-top: 4px solid var(--mark); }
+
+    .cta-band {
+      background: linear-gradient(135deg, var(--color-primary) 0%, color-mix(in srgb, var(--color-primary) 72%, var(--shade)) 100%);
+      text-align: center; padding: 4.5rem 5%;
+    }
+    .cta-band .section-title { color: var(--on-primary); margin-bottom: 1.75rem; }
+    .cta-band-link { margin-top: 1.25rem; font-size: 0.9rem; }
+    .cta-band-link a { color: color-mix(in srgb, var(--on-primary) 80%, transparent); }
+    body.buttons-outline .cta-band .contact-cta { background: transparent; color: var(--on-primary); border-color: var(--on-primary); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero-inner { flex-direction: column-reverse; text-align: center; }
+      body.hero-centered .hero-inner { flex-direction: column; }
+      body.hero-minimal .hero-inner { text-align: left; }
+      .hero-actions { justify-content: center; }
+      body.hero-minimal .hero-actions { justify-content: flex-start; }
+      .hero-logo { width: 200px; }
+      .about-grid { grid-template-columns: 1fr; }
+      body.about-reversed .about-text { order: 0; }
+      body.about-band .about-highlights { padding: 1.5rem; }
+      body.about-stacked .about-highlights, body.about-band .about-highlights,
+      body.services-checklist .services-grid { grid-template-columns: 1fr; }
+      body.services-numbered .service-card { grid-template-columns: 4rem 1fr; row-gap: 0.5rem; }
+      body.services-numbered .service-card::before { font-size: 2rem; grid-row: span 2; }
+      .form-row { grid-template-columns: 1fr; }
+      /* Phones: the menu wraps onto a second, scrollable row instead of disappearing */
+      nav { height: auto; flex-wrap: wrap; padding: 0.6rem 5%; row-gap: 0.4rem; }
+      .nav-brand .sub { display: none; }
+      .nav-links { width: 100%; gap: 1.2rem; overflow-x: auto; padding-bottom: 0.3rem; }
+      .nav-links a { white-space: nowrap; font-size: 0.85rem; }
+      .hero { padding-top: 140px; }
+      .hero.page-hero, section.contact-page { padding-top: 150px; }
+    }
+  </style>
+</head>
+<body class="mode-light hero-centered herobg-plain corners-soft buttons-outline cards-bordered headings-normal about-stacked services-list">
+
+  <!-- NAV
+    REPLACE: logo src, company name, nav links to match your sections
+  -->
+  <nav aria-label="Main navigation">
+    <a href="#" class="nav-logo">
+      <img src="logo.svg" alt="Rogue Coding Logo" />
+      <div class="nav-brand">
+        <span class="name">Rogue Coding</span>
+        <span class="sub">Built Different. Delivered Fast.</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO
+    REPLACE: badge text, h1, paragraph, button labels
+  -->
+  <section class="hero" aria-label="Introduction">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="hero-badge">AI-Powered Website Creation &mdash; Portland, Oregon</div>
+        <h1>Professional Websites for Small Business<br>Delivered Fast</h1>
+        <p>Rogue Coding uses AI to turn your business plan into a live, polished website in minutes — no agency fees, no DIY headaches. Get a custom site ready to go the same day you sign up.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="openModal()">Start a Project</button>
+          <a href="#services" class="btn-secondary">View Services</a>
+        </div>
+      </div>
+      <div class="hero-logo">
+        <img src="logo.svg" alt="Rogue Coding" />
+      </div>
+    </div>
+  </section>
+
+  <div class="gradient-divider" role="presentation"></div>
+
+  <main id="main-content">
+
+  <!-- ABOUT
+    REPLACE: section tag, heading, paragraphs, highlight card content
+    Add or remove highlight cards as needed
+  -->
+  <section id="about" aria-labelledby="about-heading">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-text">
+          <span class="section-tag">Who We Are</span>
+          <h2 class="section-title" id="about-heading">About Rogue Coding</h2>
+          <p>Rogue Coding is a solo‑operated web design agency that uses proprietary AI to turn a business plan into a live site within minutes.</p>
+          <p>It offers ongoing hosting, maintenance, and rapid content updates, all at a fraction of traditional agency costs.</p>
+        </div>
+        <div class="about-highlights">
+          <p class="highlights-title">Why choose Rogue Coding</p>
+          <div class="highlight-card">
+            <h3>AI Speed</h3>
+            <p>Get a live site in minutes, not weeks.</p>
+          </div>
+          <div class="highlight-card" style="border-color: var(--color-accent);">
+            <h3>No Agency Fees</h3>
+            <p>Professional quality without the high price.</p>
+          </div>
+          <div class="highlight-card" style="border-color: var(--color-action);">
+            <h3>Ongoing Support</h3>
+            <p>Hosting, maintenance, and updates included.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES
+    REPLACE: heading, subtitle, and each service card
+    Copy/paste .service-card blocks to add more services
+  -->
+  <section id="services" aria-labelledby="services-heading">
+    <div class="section-inner">
+      <span class="section-tag">What We Do</span>
+      <h2 class="section-title" id="services-heading">Our Services</h2>
+      <p class="section-subtitle">Fast, AI-driven web solutions for small businesses.</p>
+
+      <div class="services-grid">
+
+        <div class="service-card">
+          <div class="service-icon" aria-hidden="true">🧠</div>
+          <h3>AI-Powered Website Creation</h3>
+          <p>Upload your logo and plan; we deliver a live, polished site in minutes.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon" aria-hidden="true">🛠️</div>
+          <h3>Monthly Hosting &amp; Maintenance</h3>
+          <p>Fast, secure hosting with hassle‑free updates on an affordable retainer.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon" aria-hidden="true">🔄</div>
+          <h3>Content Updates &amp; Site Refresh</h3>
+          <p>Quick copy, image, or seasonal updates to keep your site current.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM
+    REPLACE: heading, subtitle, and each team card
+    Change initials, name, role, and bio for each person
+    Copy/paste .team-card blocks to add more members
+  -->
+  <section id="team" aria-labelledby="team-heading">
+    <div class="section-inner">
+      <span class="section-tag">Our Team</span>
+      <h2 class="section-title" id="team-heading">The Rogue Coding Team</h2>
+      <p class="section-subtitle">The people behind Rogue Coding.</p>
+
+      <div class="team-grid">
+
+        <div class="team-card">
+          <div class="team-avatar">TV</div>
+          <h3>Tony Vanderzanden</h3>
+          <div class="role">Founder &amp; Digital Strategist</div>
+          <p>Tony founded Rogue Coding in Portland, Oregon, bringing over 20 years of experience to simplify digital solutions for small businesses.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT
+    REPLACE: heading, subtitle, contact card values, email href
+  -->
+  <section id="contact" aria-labelledby="contact-heading">
+    <div class="section-inner">
+      <span class="section-tag">Get in Touch</span>
+      <h2 class="section-title" id="contact-heading">Get in Touch</h2>
+      <p class="contact-subtitle">Ready to launch your site? Reach out and we&#x27;ll get back to you promptly.</p>
+
+      <div class="contact-cards">
+        <a href="mailto:websites@roguecoding.com" class="contact-card">
+          <div class="contact-card-icon">✉️</div>
+          <div class="contact-card-label">Email Us</div>
+          <div class="contact-card-value">websites@roguecoding.com</div>
+        </a>
+        <a href="tel:+15033957469" class="contact-card">
+          <div class="contact-card-icon">📞</div>
+          <div class="contact-card-label">Call Us</div>
+          <div class="contact-card-value">(503) 395-7469</div>
+        </a>
+        <div class="contact-card">
+          <div class="contact-card-icon">📍</div>
+          <div class="contact-card-label">Location</div>
+          <div class="contact-card-value">Portland, Oregon</div>
+        </div>
+      </div>
+
+      <button class="contact-cta" onclick="openModal()">Start a Project</button>
+    </div>
+  </section>
+
+  <div class="gradient-divider" role="presentation"></div>
+
+  </main>
+
+  <!-- FOOTER
+    REPLACE: year, company name, city/state, email
+  -->
+  <footer role="contentinfo">
+    <p>&copy; 2026 Rogue Coding &mdash; Portland, Oregon &mdash; <a href="mailto:websites@roguecoding.com">websites@roguecoding.com</a></p>
+  </footer>
+
+  <!-- CONSULTATION MODAL
+    REPLACE:
+      - YOUR_WEB3FORMS_KEY  → get free key at web3forms.com (enter destination email)
+      - websites@roguecoding.com in the error fallback link
+    The honeypot field (botcheck) handles spam filtering on the free tier.
+  -->
+  <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()" aria-label="Close modal">&times;</button>
+
+      <div id="form-view">
+        <div class="modal-header">
+          <h2 id="modal-title">Start a Project</h2>
+          <p>Tell us about your project and we’ll reply within one business day.</p>
+        </div>
+        <div class="modal-divider"></div>
+
+        <form id="consultation-form">
+          <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_KEY" />
+          <input type="hidden" name="subject" value="New Project Inquiry — Rogue Coding" />
+          <input type="hidden" name="from_name" value="Rogue Coding Website" />
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" aria-hidden="true" />
+
+          <div class="form-group">
+            <label for="f-name">Full Name <span aria-hidden="true">*</span></label>
+            <input type="text" id="f-name" name="name" required placeholder="Jane Smith" autocomplete="name" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-email">Email Address <span aria-hidden="true">*</span></label>
+              <input type="email" id="f-email" name="email" required placeholder="jane@example.com" autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label for="f-phone">Phone Number</label>
+              <input type="tel" id="f-phone" name="phone" placeholder="(503) 395-7469" autocomplete="tel" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="f-message">Project details <span aria-hidden="true">*</span></label>
+            <textarea id="f-message" name="message" required placeholder="Type your message…"></textarea>
+          </div>
+
+          <button type="submit" class="form-submit" id="submit-btn">Send My Request</button>
+        </form>
+      </div>
+
+      <div id="success-view" class="form-state">
+        <div class="form-state-icon">✅</div>
+        <h3>Request Received!</h3>
+        <p>Thanks for reaching out. We&#x27;ll be in touch within one business day.</p>
+      </div>
+
+      <div id="error-view" class="form-state error">
+        <div class="form-state-icon">⚠️</div>
+        <h3>Something went wrong</h3>
+        <p>Please try again or email us directly at <a href="mailto:websites@roguecoding.com">websites@roguecoding.com</a>.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const backdrop = document.getElementById('modal-backdrop');
+
+    function openModal() {
+      backdrop.hidden = false;
+      requestAnimationFrame(() => backdrop.classList.add('open'));
+      document.body.style.overflow = 'hidden';
+      document.getElementById('f-name').focus();
+    }
+
+    function closeModal() {
+      backdrop.classList.remove('open');
+      setTimeout(() => {
+        backdrop.hidden = true;
+        document.body.style.overflow = '';
+        document.getElementById('form-view').style.display = '';
+        document.getElementById('success-view').classList.remove('visible');
+        document.getElementById('error-view').classList.remove('visible');
+        document.getElementById('consultation-form').reset();
+      }, 250);
+    }
+
+    backdrop.addEventListener('click', e => { if (e.target === backdrop) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !backdrop.hidden) closeModal(); });
+
+    document.getElementById('consultation-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submit-btn');
+      btn.dataset.label = btn.dataset.label || btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+
+      const data = Object.fromEntries(new FormData(this).entries());
+
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const json = await res.json();
+
+        if (json.success) {
+          document.getElementById('form-view').style.display = 'none';
+          document.getElementById('success-view').classList.add('visible');
+        } else {
+          document.getElementById('error-view').classList.add('visible');
+          btn.disabled = false;
+          btn.textContent = btn.dataset.label;
+        }
+      } catch {
+        document.getElementById('error-view').classList.add('visible');
+        btn.disabled = false;
+        btn.textContent = btn.dataset.label;
+      }
+    });
+  </script>
+
+</body>
+</html>
