@@ -521,6 +521,37 @@
     .form-success h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
     .form-success p { color: var(--muted); font-size: 0.9rem; }
 
+    /* ── Menu button: below 960px the menu opens from it ─────────────────── */
+    .nav-toggle { display: none; }
+    @media (max-width: 960px) {
+      .nav-toggle {
+        display: flex; align-items: center; justify-content: center; flex: none;
+        width: 44px; height: 44px; margin: 0 0 0 .75rem; padding: 0;
+        background: none; border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer;
+      }
+      .nav-toggle:hover { background: none; border-color: var(--black); }
+      .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after {
+        display: block; width: 18px; height: 2px; background: var(--black); position: relative;
+        transition: transform .2s, background .2s;
+      }
+      .nav-toggle span::before, .nav-toggle span::after { content: ''; position: absolute; left: 0; }
+      .nav-toggle span::before { top: -6px; }
+      .nav-toggle span::after { top: 6px; }
+      .menu-open .nav-toggle span { background: transparent; }
+      .menu-open .nav-toggle span::before { transform: translateY(6px) rotate(45deg); }
+      .menu-open .nav-toggle span::after { transform: translateY(-6px) rotate(-45deg); }
+      .nav-cta { margin-left: auto; }
+      .nav-links {
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        flex-direction: column; align-items: stretch; gap: 0; padding: .25rem 5% 1rem;
+        background: var(--white); border-bottom: 1px solid var(--border);
+        box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+      }
+      .menu-open .nav-links { display: flex; }
+      .nav-links a { display: block; padding: .95rem 0; font-size: .9rem; border-bottom: 1px solid var(--border); }
+      .nav-links li:last-child a { border-bottom: none; }
+    }
+
     /* ── SKIP LINK ───────────────────────────────────── */
     .skip-link {
       position: absolute; top: -100%; left: 1rem;
@@ -543,7 +574,6 @@
       .about-grid,
       .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
       .hero-bottom { flex-direction: column; align-items: flex-start; }
-      .nav-links { display: none; }
       .process-step { border-right: none; border-bottom: 1px solid var(--border); }
       .process-step:last-child { border-bottom: none; }
       .team-card { border-right: none; border-bottom: 1px solid var(--border); }
@@ -561,7 +591,7 @@
     <a href="#main-content" class="nav-logo" aria-label="Rogue Coding — home">
       <img src="icon.svg" alt="" class="icon" aria-hidden="true" />
     </a>
-    <ul class="nav-links" role="list">
+    <ul class="nav-links" id="navLinks" role="list">
       <li><a href="#about">About</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#work">Who We Serve</a></li>
@@ -570,6 +600,7 @@
       <li><a href="demo/">Demo</a></li>
     </ul>
     <a href="#" class="nav-cta" onclick="event.preventDefault(); openModal();">Start a Project</a>
+    <button type="button" class="nav-toggle" id="navToggle" aria-controls="navLinks" aria-expanded="false" aria-label="Open menu"><span></span></button>
   </nav>
 
   <!-- MAIN -->
@@ -835,6 +866,24 @@
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') closeModal();
     });
+
+    // ── Menu button (below 960px) ────────────────────────────────────────────
+    (() => {
+      const nav = document.getElementById("navToggle").closest("nav");
+      const btn = document.getElementById("navToggle");
+      const setOpen = open => {
+        nav.classList.toggle("menu-open", open);
+        btn.setAttribute("aria-expanded", String(open));
+        btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      };
+      btn.addEventListener("click", () => setOpen(!nav.classList.contains("menu-open")));
+      document.getElementById("navLinks").addEventListener("click", e => { if (e.target.closest("a")) setOpen(false); });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && nav.classList.contains("menu-open")) { setOpen(false); btn.focus(); }
+      });
+      document.addEventListener("click", e => { if (!nav.contains(e.target)) setOpen(false); });
+      matchMedia("(min-width: 961px)").addEventListener("change", e => { if (e.matches) setOpen(false); });
+    })();
 
     document.getElementById('contactForm').addEventListener('submit', async e => {
       e.preventDefault();
