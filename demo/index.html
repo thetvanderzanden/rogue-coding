@@ -185,8 +185,8 @@
     }
     .view-bar .ghost { background: transparent; border: 1px solid rgba(255,255,255,0.3); color: var(--white); }
     .view-bar .ghost:hover { border-color: var(--white); background: transparent; }
-    .view-bar a.bar-btn.primary { background: var(--accent); border: 1px solid var(--accent); color: var(--white); }
-    .view-bar a.bar-btn.primary:hover { background: var(--white); border-color: var(--white); color: var(--black); }
+    .view-bar .bar-btn.primary { background: var(--accent); border: 1px solid var(--accent); color: var(--white); }
+    .view-bar .bar-btn.primary:hover { background: var(--white); border-color: var(--white); color: var(--black); }
     #previewView, #finalView { height: 100vh; flex-direction: column; background: var(--black); }
     #previewView:not([hidden]), #finalView:not([hidden]) { display: flex; }
     .pv-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; padding: 2px; }
@@ -240,6 +240,43 @@
       font-size: .95rem; color: var(--text); cursor: not-allowed;
     }
     .file-chip small { margin-left: auto; font-size: .78rem; color: var(--muted); }
+
+    /* ── Contact form: the same one as on the home page ───────────────────── */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 200; padding: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
+      opacity: 0; transition: opacity .25s;
+    }
+    .modal-backdrop.open { opacity: 1; }
+    .modal-box {
+      position: relative; width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
+      padding: 2.5rem; background: var(--white); border-radius: 8px; color: var(--text);
+    }
+    .modal-box button.modal-close {
+      position: absolute; top: 1.2rem; right: 1.2rem; width: auto; margin: 0; padding: 0 .3rem;
+      background: none; border: 0; color: var(--muted); font-size: 1.5rem; line-height: 1;
+      text-transform: none; letter-spacing: normal;
+    }
+    .modal-box button.modal-close:hover { background: none; color: var(--black); }
+    .modal-title { font-size: 1.4rem; font-weight: 700; margin-bottom: .4rem; }
+    .modal-sub { font-size: .9rem; color: var(--muted); margin-bottom: 1.6rem; }
+    .modal-interest {
+      margin-bottom: 1.4rem; padding: .7rem .9rem; font-size: .86rem; color: var(--text);
+      background: var(--off); border-left: 3px solid var(--accent); border-radius: var(--radius);
+    }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group input, .form-group textarea {
+      width: 100%; padding: .75rem 1rem; background: var(--white); color: var(--text);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      font-size: .95rem; font-family: inherit; outline: none; transition: border-color .2s;
+    }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--black); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-error { margin-top: .9rem; font-size: .86rem; color: var(--accent); text-align: center; }
+    .form-success { text-align: center; padding: 2rem 0; }
+    .form-success h3 { font-size: 1.2rem; margin-bottom: .5rem; }
+    .form-success p { color: var(--muted); font-size: .9rem; }
   </style>
 </head>
 <body>
@@ -271,8 +308,8 @@
           <div class="step-desc">A logo and business plan, or the URL of the site to rebuild.</div></div></li>
         <li><span class="step-num">02</span><div><div class="step-title">Pick a style</div>
           <div class="step-desc">The site comes back in four styles, side by side. Click Build on one.</div></div></li>
-        <li><span class="step-num">03</span><div><div class="step-title">Host</div>
-          <div class="step-desc">Download it, or host it on GitHub Pages with its content editable in Pages CMS.</div></div></li>
+        <li><span class="step-num">03</span><div><div class="step-title">Host or download</div>
+          <div class="step-desc">Tell us the style you like, and we'll host it for you or send you the files.</div></div></li>
       </ol>
     </section>
 
@@ -360,19 +397,65 @@
     <div class="pv-grid" id="pvGrid"></div>
   </div>
 
-  <!-- Step 3: the published site, working, with its files to download -->
+  <!-- Step 3: the finished site; Host and Download open the contact form -->
   <div id="finalView" hidden>
     <div class="view-bar">
       <h2><span id="fvCompany"></span><small id="fvStyle"></small></h2>
       <button type="button" class="ghost" onclick="backToStyles()">&larr; Styles</button>
-      <a class="bar-btn ghost" id="fvOpen" target="_blank" rel="noopener">Open site &#8599;</a>
-      <span class="bar-status" id="fvHostStatus" role="status"></span>
-      <a class="bar-btn ghost" id="fvLive" target="_blank" rel="noopener" hidden>Hosted site &#8599;</a>
-      <a class="bar-btn ghost" id="fvEdit" href="https://app.pagescms.org/" target="_blank" rel="noopener" hidden>Edit content &#8599;</a>
-      <button type="button" class="ghost" id="fvHost" onclick="host()">&#127760; Host</button>
-      <a class="bar-btn primary" id="fvDownload" download>&#11015; Download</a>
+      <button type="button" class="ghost" id="fvHost" onclick="openContact('host')">&#127760; Host</button>
+      <button type="button" class="bar-btn primary" id="fvDownload" onclick="openContact('download')">&#11015; Download</button>
     </div>
     <iframe id="fvFrame" title="Your new site"></iframe>
+  </div>
+
+
+  <!-- Contact form: Host and Download open it -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+      <h2 class="modal-title" id="modalTitle">Start a New Project</h2>
+      <p class="modal-sub">Tell us about your business and we'll get back to you within one business day.</p>
+      <p class="modal-interest" id="modalInterest"></p>
+
+      <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="3e67a9c9-4eb9-46c4-ac74-3520db76f76c" />
+        <input type="hidden" name="subject" id="field-subject" value="New Project Inquiry — Rogue Coding Demo" />
+        <input type="hidden" name="from_name" value="Rogue Coding Website" />
+        <input type="hidden" name="interest" id="field-interest" value="" />
+        <input type="checkbox" name="botcheck" style="display:none" />
+
+        <div class="form-group">
+          <label for="field-name">Your Name</label>
+          <input type="text" id="field-name" name="name" required placeholder="Jane Smith" />
+        </div>
+        <div class="form-group">
+          <label for="field-email">Email Address</label>
+          <input type="email" id="field-email" name="email" required placeholder="jane@company.com" />
+        </div>
+        <div class="form-group">
+          <label for="field-phone">Phone Number</label>
+          <input type="tel" id="field-phone" name="phone" required placeholder="(503) 555-0100" />
+        </div>
+        <div class="form-group">
+          <label for="field-business">Business Name</label>
+          <input type="text" id="field-business" name="business" required placeholder="Acme Co." />
+        </div>
+        <div class="form-group">
+          <label for="field-message">Tell us about your project</label>
+          <textarea id="field-message" name="message" required placeholder="What does your business do? What are you looking for?"></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send Message</button>
+        <p class="form-error" id="formError" role="alert" hidden>
+          Something went wrong. Please email us directly at
+          <a href="mailto:websites@roguecoding.com">websites@roguecoding.com</a>.
+        </p>
+      </form>
+
+      <div class="form-success" id="formSuccess" hidden>
+        <h3>Message sent!</h3>
+        <p>Thanks for reaching out. We'll be in touch within one business day.</p>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -491,31 +574,8 @@
       const site = `sites/${style}/`;
       document.getElementById("fvCompany").textContent = DEMO.company;
       document.getElementById("fvStyle").textContent = `${name} style`;
-      document.getElementById("fvOpen").href = site;
-      const dl = document.getElementById("fvDownload");
-      dl.href = `downloads/${DEMO.slug}-${style}.zip`;
-      dl.setAttribute("download", `${DEMO.slug}-${style}.zip`);
       document.getElementById("fvFrame").src = site;
-      document.getElementById("fvHostStatus").textContent = "";
-      document.getElementById("fvLive").hidden = true;
-      document.getElementById("fvEdit").hidden = true;
       showView("finalView");
-    }
-
-    // ── Host: the real tool gives the site its own repo and a Pages CMS
-    // login for the client; the demo only walks through the steps ──────────
-    async function host() {
-      const btn = document.getElementById("fvHost");
-      const status = document.getElementById("fvHostStatus");
-      btn.disabled = true;
-      btn.textContent = "Hosting…";
-      status.textContent = "Setting up the site's repository…";
-      await sleep(2000);
-      status.textContent = "Publishing to GitHub Pages… (a minute or two)";
-      await sleep(2500);
-      status.textContent = "Demo: hosting is off here. The real tool gives the client a live site they can edit.";
-      btn.disabled = false;
-      btn.innerHTML = "&#127760; Host";
     }
 
     function backToStyles() { showView("previewView"); fitFrames(); }
@@ -560,6 +620,60 @@
         btn.disabled = false;
       }
     }
+
+    // ── Contact form: what the visitor wants, and the style they picked ──────
+    let lastFocus = null;
+    function openContact(action) {
+      const style = current ? current.name : "";
+      const want = action === "host"
+        ? `Host the ${style} style for my business`
+        : `Download the ${style} style for my business`;
+      document.getElementById("modalInterest").textContent = `You picked: ${want}.`;
+      document.getElementById("field-interest").value = `${want} (from the demo)`;
+      document.getElementById("field-subject").value =
+        `New Project Inquiry — Demo: ${action === "host" ? "Host" : "Download"}, ${style} style`;
+      openModal();
+    }
+
+    function openModal() {
+      const b = document.getElementById("modalBackdrop");
+      lastFocus = document.activeElement;
+      b.removeAttribute("hidden");
+      requestAnimationFrame(() => b.classList.add("open"));
+      document.body.style.overflow = "hidden";
+      document.getElementById("field-name").focus();
+    }
+
+    function closeModal() {
+      const b = document.getElementById("modalBackdrop");
+      if (b.hidden) return;
+      b.classList.remove("open");
+      setTimeout(() => { b.setAttribute("hidden", ""); }, 250);
+      document.body.style.overflow = "";
+      if (lastFocus) lastFocus.focus();
+    }
+
+    document.getElementById("modalBackdrop").addEventListener("click", e => {
+      if (e.target === e.currentTarget) closeModal();
+    });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+    document.getElementById("contactForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const form = e.target;
+      const btn = form.querySelector(".form-submit");
+      document.getElementById("formError").hidden = true;
+      btn.textContent = "Sending…"; btn.disabled = true;
+      try {
+        const res = await fetch(form.action, { method: "POST", body: new FormData(form) });
+        if (!res.ok) throw new Error();
+        form.hidden = true;
+        document.getElementById("formSuccess").hidden = false;
+      } catch {
+        btn.textContent = "Send Message"; btn.disabled = false;
+        document.getElementById("formError").hidden = false;
+      }
+    });
   </script>
 </body>
 </html>
